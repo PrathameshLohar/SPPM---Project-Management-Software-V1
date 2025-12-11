@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tasks</title>
+</head>
+<body>
+    <h1>Add a New Task</h1>
+    <form method="POST">
+        <select name="project_id" required>
+            <option value="">Select Project</option>
+            {% for project in projects %}
+            <option value="{{ project.id }}">{{ project.title }}</option>
+            {% endfor %}
+        </select><br>
+        <input type="text" name="title" placeholder="Task Title" required><br>
+        <input type="text" name="assigned_to" placeholder="Assigned To"><br>
+        <input type="text" name="status" placeholder="Status"><br>
+        <input type="number" name="progress" placeholder="Progress %" min="0" max="100"><br>
+        <input type="date" name="start_date"><br>
+        <input type="date" name="end_date"><br>
+        <button type="submit">Add Task</button>
+    </form>
+
+    <h2>All Tasks</h2>
+    <ul>
+        {% for task in tasks %}
+        <li>{{ task.title }} | Project: {{ task.project.title }} | Assigned: {{ task.assigned_to }} | Status: {{ task.status }} | Progress: {{ task.progress }}%</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
